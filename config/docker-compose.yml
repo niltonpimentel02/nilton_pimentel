@@ -101,6 +101,8 @@ services:
       DATABASE_URL: postgresql://${UMAMI_DB_USER}:${UMAMI_DB_PASSWORD}@umami-postgres:5433/${UMAMI_DB_NAME}
       APP_SECRET: ${UMAMI_APP_SECRET}
       TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_TWO_FACTOR_ENCRYPTION_KEY}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
     networks:
       - niltonpimentel-backend
     depends_on:
