@@ -18,6 +18,7 @@ docs
 .env
 .venv
 .pgdata
+.umami_pgdata
 .python-version
 stats
 .coverage

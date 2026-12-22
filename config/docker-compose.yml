@@ -76,6 +76,40 @@ services:
     networks:
       - niltonpimentel-backend
 
+  umami-postgres:
+    container_name: umami-postgres
+    image: postgres:18
+    restart: always
+    command: ["postgres", "-c", "port=5433"]
+    environment:
+      - LC_ALL=C.UTF-8
+      - POSTGRES_DB=${UMAMI_DB_NAME}
+      - POSTGRES_USER=${UMAMI_DB_USER}
+      - POSTGRES_PASSWORD=${UMAMI_DB_PASSWORD}
+    volumes:
+      - ./.umami_pgdata:/var/lib/postgresql
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - niltonpimentel-backend
+
+  umami:
+    container_name: umami
+    image: ghcr.io/umami-software/umami:v3.5.0
+    restart: always
+    # init: true
+    environment:
+      # PORT: 3002
+      # DATABASE_URL: postgresql://${UMAMI_DB_USER:?Set UMAMI_DB_USER}:${UMAMI_DB_PASSWORD:?Set UMAMI_DB_PASSWORD}@umami-postgres:5433/${UMAMI_DB_NAME:?Set UMAMI_DB_NAME}
+      DATABASE_URL: postgresql://${UMAMI_DB_USER}:${UMAMI_DB_PASSWORD}@umami-postgres:5433/${UMAMI_DB_NAME}
+      APP_SECRET: ${UMAMI_APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_TWO_FACTOR_ENCRYPTION_KEY}
+    ports:
+      - 3002:3002
+    networks:
+      - niltonpimentel-backend
+    depends_on:
+      - umami-postgres
+
   app:
     container_name: app
     image: niltonpimentel/niltonpimentel:latest

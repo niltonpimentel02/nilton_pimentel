@@ -110,5 +110,6 @@ staticfiles/
 mediafiles/
 # Postgres
 .pgdata/
+.umami_pgdata/
 # Docker
 docker-compose-local.yml

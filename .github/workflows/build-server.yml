@@ -88,6 +88,13 @@ jobs:
             DB_HOST=${{ secrets.DB_HOST }}
             DB_PORT=${{ secrets.DB_PORT }}
 
+            UMAMI_DB_NAME=${{ secrets.UMAMI_DB_NAME }}
+            UMAMI_DB_USER=${{ secrets.UMAMI_DB_USER }}
+            UMAMI_DB_PASSWORD=${{ secrets.UMAMI_DB_PASSWORD }}
+            UMAMI_APP_SECRET=${{ secrets.UMAMI_APP_SECRET }}
+            UMAMI_TWO_FACTOR_ENCRYPTION_KEY=${{ secrets.UMAMI_TWO_FACTOR_ENCRYPTION_KEY }}
+            UMAMI_WEBSITE_ID=${{ vars.UMAMI_WEBSITE_ID }}
+
             CLOUDFLARE_R2_BUCKET=${{ secrets.CLOUDFLARE_R2_BUCKET}}
             CLOUDFLARE_R2_ACCESS_KEY=${{ secrets.CLOUDFLARE_R2_ACCESS_KEY}}
             CLOUDFLARE_R2_SECRET_KEY=${{ secrets.CLOUDFLARE_R2_SECRET_KEY}}
