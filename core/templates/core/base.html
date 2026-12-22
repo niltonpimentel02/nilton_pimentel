@@ -20,6 +20,10 @@
 
     <!-- <link rel="shortcut icon" type="image/png" href="{% static 'favicon.ico' %}"/> -->
     <title>{% block title %}Nilton Pimentel{% endblock %}</title>
+    {% if umami_website_id and not debug %}
+    <script defer src="https://analytics.niltonpimentel.com.br/script.js"
+            data-website-id="{{ umami_website_id }}"></script>
+    {% endif %}
 </head>
 <body>
 

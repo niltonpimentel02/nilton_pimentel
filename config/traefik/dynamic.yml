@@ -37,6 +37,13 @@ http:
       service: uptime-kuma-service
       tls: {}
 
+    umami-https:
+      rule: "Host(`analytics.niltonpimentel.com.br`)"
+      entryPoints:
+        - websecure
+      service: umami-service
+      tls: {}
+
   services:
     app-service:
       loadBalancer:
@@ -57,6 +64,11 @@ http:
       loadBalancer:
         servers:
           - url: "http://uptime-kuma:3001"
+
+    umami-service:
+      loadBalancer:
+        servers:
+          - url: "http://umami:3002"
 
   # middlewares:
   #   traefik-dashboard-auth:

@@ -16,6 +16,7 @@ class ContactView(FormView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['debug'] = settings.DEBUG
+        context['umami_website_id'] = settings.UMAMI_WEBSITE_ID
         return context
 
     def form_valid(self, form):

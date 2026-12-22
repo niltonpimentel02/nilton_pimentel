@@ -30,6 +30,8 @@ SECRET_KEY = config('SECRET_KEY')
 
 DEBUG = config('DEBUG', default=False, cast=bool)
 
+UMAMI_WEBSITE_ID = config('UMAMI_WEBSITE_ID', default='')
+
 CLOUDFLARE_TURNSTILE_SECRET_KEY = config(
     'CLOUDFLARE_TURNSTILE_SECRET_KEY',
     default='',

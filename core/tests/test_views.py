@@ -90,3 +90,22 @@ def test_contact_page_shows_turnstile_outside_debug(client):
     response = client.get(reverse('core:contact'))
     assert b'cf-turnstile' in response.content
     assert b'challenges.cloudflare.com/turnstile' in response.content
+
+
+@override_settings(DEBUG=False, UMAMI_WEBSITE_ID='test-website-id')
+def test_contact_page_includes_umami_when_configured(client):
+    response = client.get(reverse('core:contact'))
+    assert b'https://analytics.niltonpimentel.com.br/script.js' in response.content
+    assert b'data-website-id="test-website-id"' in response.content
+
+
+@override_settings(DEBUG=False, UMAMI_WEBSITE_ID='')
+def test_contact_page_omits_umami_without_website_id(client):
+    response = client.get(reverse('core:contact'))
+    assert b'analytics.niltonpimentel.com.br/script.js' not in response.content
+
+
+@override_settings(DEBUG=True, UMAMI_WEBSITE_ID='test-website-id')
+def test_contact_page_omits_umami_in_debug(client):
+    response = client.get(reverse('core:contact'))
+    assert b'analytics.niltonpimentel.com.br/script.js' not in response.content
