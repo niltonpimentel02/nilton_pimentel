@@ -94,17 +94,13 @@ services:
 
   umami:
     container_name: umami
-    image: ghcr.io/umami-software/umami:v3.5.0
+    image: ghcr.io/umami-software/umami:latest
     restart: always
-    # init: true
     environment:
-      # PORT: 3002
-      # DATABASE_URL: postgresql://${UMAMI_DB_USER:?Set UMAMI_DB_USER}:${UMAMI_DB_PASSWORD:?Set UMAMI_DB_PASSWORD}@umami-postgres:5433/${UMAMI_DB_NAME:?Set UMAMI_DB_NAME}
+      PORT: 3002
       DATABASE_URL: postgresql://${UMAMI_DB_USER}:${UMAMI_DB_PASSWORD}@umami-postgres:5433/${UMAMI_DB_NAME}
       APP_SECRET: ${UMAMI_APP_SECRET}
       TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_TWO_FACTOR_ENCRYPTION_KEY}
-    ports:
-      - 3002:3002
     networks:
       - niltonpimentel-backend
     depends_on:
