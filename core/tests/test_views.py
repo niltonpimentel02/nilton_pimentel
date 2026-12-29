@@ -18,9 +18,27 @@ def _valid_contact_data():
     }
 
 
-def test_redirect_home_to_contact_status_code(client):
-    response = client.get(reverse('core:home'))
+def test_home_shows_portfolio_sections(client):
+    response = client.get('/')
+    assert response.status_code == 200
+    for section in (b'id="sobre"', b'id="projetos"', b'id="contato"'):
+        assert section in response.content
+
+
+def test_legacy_contact_url_redirects_to_contact_section(client):
+    response = client.get('/contato/')
     assert response.status_code == 302
+    assert response.url == '/#contato'
+
+
+def test_valid_contact_redirects_to_contact_section(
+    client, mailoutbox, monkeypatch
+):
+    monkeypatch.setattr(views, 'verify_turnstile', lambda token: True)
+    response = client.post(reverse('core:contact'), _valid_contact_data())
+    assert response.status_code == 302
+    assert response.url == '/#contato'
+    assert len(mailoutbox) == 1
 
 
 def test_mail(mailoutbox):

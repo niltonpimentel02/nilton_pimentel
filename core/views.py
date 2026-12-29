@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.conf import settings
-# from django.shortcuts import redirect
 from django.views.generic import FormView, RedirectView
 
 from helpers.cloudflare.turnstile import verify_turnstile
@@ -9,9 +8,9 @@ from .forms import ContactForm
 
 
 class ContactView(FormView):
-    template_name = 'core/contact.html'
+    template_name = 'core/home.html'
     form_class = ContactForm
-    success_url = '/'
+    success_url = '/#contato'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -39,9 +38,5 @@ class ContactView(FormView):
         return self.render_to_response(self.get_context_data(form=form))
 
 
-class HomeView(RedirectView):
-    url = 'contato/'
-
-
-# def home(request):
-#     return redirect('core:contact')
+class ContactRedirectView(RedirectView):
+    url = '/#contato'
